@@ -10,7 +10,8 @@ Okay, let's assume you installed Xenon and HTTPX container... What do you do nex
 ## Configure HTTPX Listeners
 1. You will want to browse to Installed Services -> C2
 2. Now go to "httpx" service and click on the paperclip📎icon -> edit `config.json`
-<img width="2432" height="1257" alt="image" src="https://github.com/user-attachments/assets/9cb36b05-4972-4a25-a28b-2cba2f2c7658" />
+<img width="1788" height="700" alt="image" src="https://github.com/user-attachments/assets/8901c7b5-be13-4c5b-b7cd-ebabc3d5a557" />
+
 
 You will see something like this:
 ```json
