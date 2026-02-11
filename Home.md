@@ -1,4 +1,4 @@
-<img width="600" height="600" alt="v1-transparent" src="https://github.com/user-attachments/assets/d067c930-847f-43b3-b711-68d1daba2b51" />
+<img width="600px" height="600" alt="v1-transparent" src="https://github.com/user-attachments/assets/d067c930-847f-43b3-b711-68d1daba2b51" />
 ![logo](https://github.com/user-attachments/assets/d067c930-847f-43b3-b711-68d1daba2b51?width=600px)
 
 ## Xenon Mythic
