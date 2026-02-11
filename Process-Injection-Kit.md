@@ -4,7 +4,8 @@ It allows the operator to modify the default behavior for Fork & Run post-ex com
 Xenon's default process injection technique is the classic APC injection.
 It follows a well signatured process of: `CreateProcess`, `VirtualAllocEx`, `WriteProcessMemory`, `VirtualProtectEx`, `QueueUserAPC`, and finally `ResumeThread`.
 
-Currently the Process Injection Kit is only used by the following commands:
+> [!IMPORTANT]
+> Currently the Process Injection Kit is only used by the following commands:
 * `inject_shellcode`
 * `execute_assembly`
 * `mimikatz`
