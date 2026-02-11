@@ -1,3 +1,6 @@
+# Brief
+Xenon's main egress traffic uses the [httpx](https://github.com/MythicC2Profiles/httpx) c2 profile. It is a c2 communication container for HTTP(S) with customizable traffic.
+
 # Setup
 Setting up a malleable HTTP(S) profile can be a bit confusing at first, but after you do it a couple of times the process is easy and repeatable.
 First you must understand that each C2 profile (httpx, smb, etc) are containers that are installed separately from Xenon.
