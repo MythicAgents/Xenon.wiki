@@ -36,6 +36,64 @@ zip -r loader.zip .
 
 # Upload loader.zip during Xenon build process
 ```
+
 <img width="1303" height="638" alt="image" src="https://github.com/user-attachments/assets/eb05bce2-2c2f-4f3a-a62d-d9ad5ba3ae07" />
 
+
+As stated before, the loader must be uploaded as a ZIP file. Your loader must follow a basic format with at least the following:
+- `Makefile` - default build command as `make`
+- `loader.spec`
+- Any source files needed to build the loader
+
+An example of a directory tree for the simple loader that comes with Xenon looks like this:
+```
+.
+├── Makefile
+├── libtcg.x64.zip
+├── loader.spec
+└── src
+    ├── loaddll.c
+    ├── loader.c
+    ├── loaderdefs.h
+    └── tcg.h
+```
+
+#### Makefile
+This is an example makefile from the Crystal Palace RDL examples. 
+```makefile
+CC_64=x86_64-w64-mingw32-gcc
+
+all: bin/loader.x64.o
+
+bin:
+	mkdir bin
+
+bin/loader.x64.o: bin
+	$(CC_64) -DWIN_X64 -shared -Wall -Wno-pointer-arith -c src/loader.c -o bin/loader.x64.o
+
+clean:
+	rm -f bin/*
+```
+
+#### Spec File
+The `loader.spec` file is a key linker file specific to Crystal Palace. It tells the Crystal Palace linker details about how to create our PIC.
+```yaml
+x64:
+	load "bin/loader.x64.o"       # read the loader COFF
+		make pic +gofirst          # turn it into PIC and ensure the go function is at the start
+		dfr "resolve" "ror13"      # use ror13 with the resolve method for resolving dfr functions
+		mergelib "libtcg.x64.zip"  # merge the shared library
+
+		# read the dll being provided
+		push $DLL
+		# link it to the "dll" section in the loader
+		link "dll"
+
+		# export the final pic
+		export
+```
+### Development
+If you want to modify/create your own reflective loader I highly recommend watching the overview videos from Raphael [here](https://tradecraftgarden.org/videos.html).
+
+[Rasta Mouse](https://github.com/rasta-mouse) also has some great resources more specifically for Cobalt Strike in [Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit).
 
