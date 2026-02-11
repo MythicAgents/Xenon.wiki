@@ -7,7 +7,7 @@ It follows a well signatured process of: `CreateProcess`, `VirtualAllocEx`, `Wri
 > [!IMPORTANT]
 > Currently the Process Injection Kit is only used by the following commands:
 * `inject_shellcode`
-* `execute_assembly`
+* `execute_assembly` (and any forge commands that use this)
 * `mimikatz`
 
 ## Bring Your Own Process Injection
