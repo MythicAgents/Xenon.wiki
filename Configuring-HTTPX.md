@@ -58,10 +58,10 @@ And click Submit to change the configuration of the HTTPX container.
 ## Create Traffic Profile Instance Preset
 The best way to use the HTTPX container is to create saved "instances", basically a preset profile. Then you can just select them when building a new Xenon payload.
 1. In the same view go to "httpx" service and click on the floppy disk 💾 icon.
-2a. You can modify the profile settings like `callback_domains`, `callback_interval`, etc.
-2b. More importantly, this is where you upload your JSON or TOML malleable traffic profile.
+2. You can modify the profile settings like `callback_domains`, `callback_interval`, etc.
+3. More importantly, this is where you upload your JSON or TOML malleable traffic profile.
 <img width="2301" height="1175" alt="image" src="https://github.com/user-attachments/assets/70289dfc-eaa6-40e2-8e39-fcc3d53fe8ef" />
-3. Click Create to save instance
+4. Click Create to save instance
 
 ### Profiles
 There are a few JSON examples in the Xenon project [here](https://github.com/MythicAgents/Xenon/tree/main/malleable-profile-examples).
