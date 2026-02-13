@@ -15,7 +15,7 @@ The command `register_process_inject_kit` allows you to enable a custom process 
 
 Currently only **PROCESS_INJECT_SPAWN** is implemented which spawns a sacrificial process to perform process injection.
 
-<img width="1799" height="675" alt="image" src="https://github.com/user-attachments/assets/4e2caad6-4ed2-453e-aead-fd7b19fbb6a9" />
+<img alt="image" src="https://github.com/user-attachments/assets/4e2caad6-4ed2-453e-aead-fd7b19fbb6a9" />
 
 Now any commands that use the Process Injection Kit will use your custom technique.
 
