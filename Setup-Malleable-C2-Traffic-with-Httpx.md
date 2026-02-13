@@ -63,10 +63,61 @@ The best way to use the HTTPX container is to create saved "instances", basicall
 <img alt="image" src="https://github.com/user-attachments/assets/70289dfc-eaa6-40e2-8e39-fcc3d53fe8ef" />
 4. Click Create to save instance
 
-### Profiles
+## Profiles
 There are a few JSON examples in the Xenon project [here](https://github.com/MythicAgents/Xenon/tree/main/malleable-profile-examples).
 You can customize what `GET` and `POST` requests look like with uris, headers, message location, transformations (xor, append, prepend), etc.
 This gives you fine grain control over the HTTP(S) traffic coming from the Xenon agent.
+
+> [!WARNING]
+> Some features of HTTPX are *not* currently supported in Xenon.
+> If you try to use unsupported httpx features in your malleable profile config, it will either **not work** or **break stuff**.
+Unsupported features:
+* Message transforms netbios and netbiosu
+* Adding an arbitrary `Host` header
+* POST request payload location (only body is supported)
+
+### Multiple Callback Domains
+This C2 Profile allows you to specify multiple callback domains, such as: `["https://redirector1.com", "https://redirector2.com:8443"]`.
+
+### Domain Rotation
+With multiple callback domains, you need to specify some way of rotating between them. This profile currently offers two options:
+* `round-robin` - each request goes to the next domain in the list and circles back around
+* `fail-over` - the first domain is used until it hits a certain number of failed messages, then it moves to the next one
+
+### Agent Configuration
+Your agent configuration can be specified via either TOML or JSON files. These are uploaded with a payload's build and have their own `name`.
+The `name` of this specification is how the C2 server keeps track of all the variations and makes sure that GET/POST requests are associated properly.
+
+Full examples in JSON and TOML can be found on the examples sub-page.
+
+#### Transforms
+
+The agent configuration allows you to specify a series of transforms for what happens when a client sends a message to the server and when the server responds.
+The current set of transforms is as follows:
+
+* base64 / base64url
+* append / prepend
+* xor
+
+
+#### Message Location
+
+The last thing you have to configure as part of your agent configuration, and the most important, is the location of the message. This can be one of the following:
+
+* cookie
+* query
+* header
+* body
+
+If you specify `cookie`, `query`, or `header`, then you also need to specify a `name` to go along with it.
+
+#### Headers
+
+You can also specify for the client and server messages any specific headers you want to set and their values
+
+#### Parameters
+
+For client messages, you can also specify a set of query parameters to include.
 
 ## Apply to Agent
 Okay so you have an instance created for your traffic profile. Now you are ready to apply it to an agent.
