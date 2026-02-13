@@ -19,7 +19,7 @@ Currently only **PROCESS_INJECT_SPAWN** is implemented which spawns a sacrificia
 
 Now any commands that use the Process Injection Kit will use your custom technique.
 
-<img width="1445" height="566" alt="image" src="https://github.com/user-attachments/assets/3eac6153-c6e1-44e6-a85b-e7b905bedee1" />
+<img alt="image" src="https://github.com/user-attachments/assets/3eac6153-c6e1-44e6-a85b-e7b905bedee1" />
 
 
 > [!IMPORTANT]
