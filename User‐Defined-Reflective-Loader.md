@@ -37,7 +37,7 @@ zip -r loader.zip .
 # Upload loader.zip during Xenon build process
 ```
 
-<img width="1303" height="638" alt="image" src="https://github.com/user-attachments/assets/eb05bce2-2c2f-4f3a-a62d-d9ad5ba3ae07" />
+<img alt="image" src="https://github.com/user-attachments/assets/eb05bce2-2c2f-4f3a-a62d-d9ad5ba3ae07" />
 
 
 As stated before, the loader must be uploaded as a ZIP file. Your loader must follow a basic format with at least the following:
