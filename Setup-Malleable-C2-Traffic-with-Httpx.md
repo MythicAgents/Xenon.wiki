@@ -10,7 +10,7 @@ Okay, let's assume you installed Xenon and HTTPX container... What do you do nex
 ## Configure HTTPX Listeners
 1. You will want to browse to Installed Services -> C2
 2. Now go to "httpx" service and click on the paperclip📎icon -> edit `config.json`
-<img width="1788" height="700" alt="image" src="https://github.com/user-attachments/assets/8901c7b5-be13-4c5b-b7cd-ebabc3d5a557" />
+<img alt="image" src="https://github.com/user-attachments/assets/8901c7b5-be13-4c5b-b7cd-ebabc3d5a557" />
 
 
 You will see something like this:
@@ -60,7 +60,7 @@ The best way to use the HTTPX container is to create saved "instances", basicall
 1. In the same view go to "httpx" service and click on the floppy disk 💾 icon.
 2. You can modify the profile settings like `callback_domains`, `callback_interval`, etc.
 3. More importantly, this is where you upload your JSON or TOML malleable traffic profile.
-<img width="2301" height="1175" alt="image" src="https://github.com/user-attachments/assets/70289dfc-eaa6-40e2-8e39-fcc3d53fe8ef" />
+<img alt="image" src="https://github.com/user-attachments/assets/70289dfc-eaa6-40e2-8e39-fcc3d53fe8ef" />
 4. Click Create to save instance
 
 ### Profiles
@@ -73,5 +73,5 @@ Okay so you have an instance created for your traffic profile. Now you are ready
 1. Go through the Xenon build process until you reach "Select C2 Profiles to Include"
 2. Make sure httpx is selected and click "Include Profile"
 3. Then you will have a dropdown where you can select your preconfigured instance
-<img width="2430" height="1258" alt="image" src="https://github.com/user-attachments/assets/c10fa1e8-a647-4158-883b-a6d90fe6984d" />
+<img alt="image" src="https://github.com/user-attachments/assets/c10fa1e8-a647-4158-883b-a6d90fe6984d" />
 4. Double check everything looks good and create the payload!
