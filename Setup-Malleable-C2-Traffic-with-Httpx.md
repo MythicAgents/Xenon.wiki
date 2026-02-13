@@ -71,10 +71,11 @@ This gives you fine grain control over the HTTP(S) traffic coming from the Xenon
 > [!WARNING]
 > Some features of HTTPX are *not* currently supported in Xenon.
 > If you try to use unsupported httpx features in your malleable profile config, it will either **not work** or **break stuff**.
+
 Unsupported features:
-* Message transforms netbios and netbiosu
-* Adding an arbitrary `Host` header
-* POST request payload location (only body is supported)
+* `netbios` / `netbiosu` transformations
+* `Host` header
+* POST payload location (only body is supported)
 
 ### Multiple Callback Domains
 This C2 Profile allows you to specify multiple callback domains, such as: `["https://redirector1.com", "https://redirector2.com:8443"]`.
