@@ -18,10 +18,7 @@ The shellcode output for Xenon is produced using Raphael Mudge's [Crystal Palace
 ## Reflective Loader Customization
 By default, Xenon shellcode will use a basic reflective loader that can be found under `Xenon/Payload_Type/xenon/xenon/agent_code/Loader/default`. The reflective loader piece of an agent is often a prime target for building detection, such as cobalt strike's default reflective loader which is heavily signatured.
 
-To customize the reflective loader you can of course modify the code of the default directly, or you can upload the files for your loader during the payload generation process.
-
-> [!IMPORTANT]
-> Custom RDL must include all needed source files or libraries in a zip file.
+To customize the reflective loader you can of course modify the code of the default directly, or you can upload the source files for your loader during the payload generation process in Mythic.
 
 ```bash
 # Clone basic loader
@@ -37,6 +34,9 @@ zip -r loader.zip .
 # Upload loader.zip during Xenon build process
 ```
 
+> [!IMPORTANT]
+> Xenon requires the loader to have a `loader.spec` and `Makefile` with default target of `make`.
+
 <img alt="image" src="https://github.com/user-attachments/assets/eb05bce2-2c2f-4f3a-a62d-d9ad5ba3ae07" />
 
 
@@ -49,7 +49,6 @@ An example of a directory tree for the simple loader that comes with Xenon looks
 ```
 .
 ├── Makefile
-├── libtcg.x64.zip
 ├── loader.spec
 └── src
     ├── loaddll.c
@@ -82,7 +81,7 @@ x64:
 	load "bin/loader.x64.o"       # read the loader COFF
 		make pic +gofirst          # turn it into PIC and ensure the go function is at the start
 		dfr "resolve" "ror13"      # use ror13 with the resolve method for resolving dfr functions
-		mergelib "libtcg.x64.zip"  # merge the shared library
+		mergelib "../libtcg.x64.zip"  # merge the shared library
 
 		# read the dll being provided
 		push $DLL
@@ -92,6 +91,9 @@ x64:
 		# export the final pic
 		export
 ```
+> [!IMPORTANT]
+> In your loaders, you can reference the Crystal Palace shared library in the parent directory at `../libtcg.x64.zip`.
+
 ### Development
 If you want to modify/create your own reflective loader I highly recommend watching the overview videos from Raphael [here](https://tradecraftgarden.org/videos.html).
 
