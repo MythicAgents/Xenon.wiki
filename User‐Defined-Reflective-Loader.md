@@ -95,7 +95,10 @@ x64:
 > In your loaders, you can reference the Crystal Palace shared library in the parent directory at `../libtcg.x64.zip`.
 
 ### Development
-If you want to modify/create your own reflective loader I highly recommend watching the overview videos from Raphael [here](https://tradecraftgarden.org/videos.html).
+If you want to modify/create your own reflective loader to work with Xenon, I highly recommend watching the overview videos from Raphael [here](https://tradecraftgarden.org/videos.html).
 
+### Examples
 [Rasta Mouse](https://github.com/rasta-mouse) also has some great resources more specifically for Cobalt Strike in [Crystal-Kit](https://github.com/rasta-mouse/Crystal-Kit).
+
+I've created a fork of the project that is compatible with Xenon -> [Crystal-Kit-Xenon](https://github.com/nickswink/Crystal-Kit-Xenon)
 
