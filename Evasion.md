@@ -133,7 +133,11 @@ entry_point ( ( HINSTANCE ) dll_dst, DLL_PROCESS_ATTACH, dll_arguments );
 ```
 2. 
 DLL arguments are passed to post-ex loaders via a file at Link Time. Use `%ARGFILE` to get the path to the DLL arguments.
-
+```
+load %ARGFILE
+	preplen
+	link "dll_args"
+```
 
 3. 
 Lastly, for fork and run injection you must forcefully exit the process to retrieve output.
