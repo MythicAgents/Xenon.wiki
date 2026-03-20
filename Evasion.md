@@ -102,3 +102,36 @@ If you want to modify/create your own reflective loader to work with Xenon, I hi
 
 I've created a fork of the project that is compatible with Xenon -> [Crystal-Kit-Xenon](https://github.com/nickswink/Crystal-Kit-Xenon)
 
+# Post Ex Loader
+The post ex loader is similar to the Xenon DLL loader above, except it executes post-ex DLL capabilities.
+
+The following Xenon commands use the post-ex loader:
+- `execute_assembly`
+- `powerchell`
+
+Xenon's default post-ex loader can be found [here](https://github.com/nickswink/Crystal-Postex-loader)
+
+## Usage
+Here is how to configure Xenon with your custom post-ex loader:
+1. Zip your source files for your post-ex loader with `loader.spec` and `Makefile` in the root
+2. During build modal, enable `custom_postex_udrl`
+3. Upload your zip file for the `postex_udrl_file` build parameter
+<img alt="4" src="https://github.com/user-attachments/assets/afc1c1cf-7671-45d6-b188-4cd014445685" />
+4. Continue with the build process as normal
+If there are no errors then your post-ex loader should apply when running a command that uses a post-ex DLL.
+
+## Developement
+
+There are a few design patterns that a Xenon post-ex loader must follow.
+
+> [!IMPORTANT]
+> Post-ex loaders must pass arguments to Xenon post-ex DLLs through `lpvReserved`
+```c
+entry_point ( ( HINSTANCE ) dll_dst, DLL_PROCESS_ATTACH, dll_arguments );
+```
+
+Lastly, for fork and run injection you must forcefully exit the process to retrieve output.
+```c
+KERNEL32$ExitProcess(0);
+```
+Or some other method of exiting the process.
