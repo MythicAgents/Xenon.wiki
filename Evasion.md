@@ -125,12 +125,17 @@ If there are no errors then your post-ex loader should apply when running a comm
 
 There are a few design patterns that a Xenon post-ex loader must follow.
 
+1. 
 > [!IMPORTANT]
 > Post-ex loaders must pass arguments to Xenon post-ex DLLs through `lpvReserved`
 ```c
 entry_point ( ( HINSTANCE ) dll_dst, DLL_PROCESS_ATTACH, dll_arguments );
 ```
+2. 
+DLL arguments are passed to post-ex loaders via a file at Link Time. Use `%ARGFILE` to get the path to the DLL arguments.
 
+
+3. 
 Lastly, for fork and run injection you must forcefully exit the process to retrieve output.
 ```c
 KERNEL32$ExitProcess(0);
