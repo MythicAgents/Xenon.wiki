@@ -82,6 +82,7 @@ This C2 Profile allows you to specify multiple callback domains, such as: `["htt
 With multiple callback domains, you need to specify some way of rotating between them. This profile currently offers two options:
 * `round-robin` - each request goes to the next domain in the list and circles back around
 * `fail-over` - the first domain is used until it hits a certain number of failed messages, then it moves to the next one
+* `random` - obvious
 
 ### Agent Configuration
 Your agent configuration can be specified via either TOML or JSON files. These are uploaded with a payload's build and have their own `name`.
