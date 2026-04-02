@@ -65,7 +65,7 @@ The best way to use the HTTPX container is to create saved "instances", basicall
 
 ## Profiles
 There are a few JSON examples in the Xenon project [here](https://github.com/MythicAgents/Xenon/tree/main/malleable-profile-examples).
-You can customize what `GET` and `POST` requests look like with uris, headers, message location, transformations (xor, append, prepend), etc.
+You can customize what `GET` and `POST` requests look like with uris, headers, message location, transformations (xor, netbios, append, prepend), etc.
 This gives you fine grain control over the HTTP(S) traffic coming from the Xenon agent.
 
 > [!WARNING]
@@ -73,8 +73,6 @@ This gives you fine grain control over the HTTP(S) traffic coming from the Xenon
 > If you try to use unsupported httpx features in your malleable profile config, it will either **not work** or **break stuff**.
 
 Unsupported features:
-* `netbios` / `netbiosu` transformations
-* `Host` header
 * POST payload location (only body is supported)
 
 ### Multiple Callback Domains
