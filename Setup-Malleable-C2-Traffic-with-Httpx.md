@@ -127,3 +127,6 @@ Okay so you have an instance created for your traffic profile. Now you are ready
 3. Then you will have a dropdown where you can select your preconfigured instance
 <img alt="image" src="https://github.com/user-attachments/assets/c10fa1e8-a647-4158-883b-a6d90fe6984d" />
 4. Double check everything looks good and create the payload!
+
+## Resources
+* [Tyche](https://github.com/Whispergate/Tyche) - Tyche is a Mythic HTTPX Profile Generator used to create Malleable C2 Profiles. 
