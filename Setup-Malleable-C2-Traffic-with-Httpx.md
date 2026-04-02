@@ -93,11 +93,12 @@ Full examples in JSON and TOML can be found on the examples sub-page.
 #### Transforms
 
 The agent configuration allows you to specify a series of transforms for what happens when a client sends a message to the server and when the server responds.
-The current set of transforms is as follows:
+The current set of available transforms is as follows:
 
 * base64 / base64url
 * append / prepend
 * xor
+* netbios / netbiosu
 
 
 #### Message Location
