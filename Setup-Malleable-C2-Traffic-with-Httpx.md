@@ -1,5 +1,7 @@
 # Brief
 Xenon's main egress traffic uses the [httpx](https://github.com/MythicC2Profiles/httpx) c2 profile. It is a c2 communication container for HTTP(S) with customizable traffic.
+> [!WARNING]
+> You must understand these profiles allow you to customize traffic ONLY, not agent behavior like in Cobalt Strike.
 
 # Setup
 Setting up a malleable HTTP(S) profile can be a bit confusing at first, but after you do it a couple of times the process is easy and repeatable.
