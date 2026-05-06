@@ -9,6 +9,8 @@ It follows a well signatured process of: `CreateProcess`, `VirtualAllocEx`, `Wri
 * `inject_shellcode`
 * `execute_assembly` (and any forge commands that use this)
 * `mimikatz`
+* `powerchell`
+
 
 ## Bring Your Own Process Injection
 The command `register_process_inject_kit` allows you to enable a custom process injection technique in the running payload. Process Injection Kit's are implemented as Beacon Object Files (BOFs) and applied through the modal.
