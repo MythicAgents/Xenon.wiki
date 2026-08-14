@@ -192,7 +192,7 @@ DWORD WINAPI _SleepEx( DWORD dwMilliseconds, BOOL bAlertable )
 ## Limitations
 Prefer HTTPX egress if you need Xenon masked during rest.
 
-Currently, not all transport profiles are compatible with Xenon. Below is a breakdown of c2 profiles and their compatibility:
+Currently, not all transport profiles are compatible with sleep masking via `SleepEx`. Below is a breakdown of c2 profiles and their compatibility:
 
 | **Transport** | **Idle wait** | **Sleep mask compatible?** |
 | --- | --- | --- |
