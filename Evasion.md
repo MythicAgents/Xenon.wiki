@@ -145,3 +145,71 @@ Lastly, for fork and run injection you must forcefully exit the process to retri
 KERNEL32$ExitProcess(0);
 ```
 Or some other method of exiting the process.
+
+
+# Sleep Masking
+Xenon does not ship with any built-in evasion techniques, those should be implemented in your UDRL and applied to Xenon during the build. The preferred method framework is Crystal Palace.
+
+Xenon, unlike Cobalt Strike, uses the `SleepEx()` Windows API for sleep idling. If you want to apply sleep masking/obfuscation then you should hook `SleepEx` in your Crystal Palace loader. 
+
+Do **not** hook `Sleep()` for masking as it is used for other purposes in Xenon.
+
+To apply sleep masking you must hook `SleepEx(dwMilliseconds, TRUE)`. Do not hook `Sleep` or `WaitForSingleObject`.
+
+In the loader spec:
+```text
+addhook "KERNEL32$SleepEx" "_SleepEx"
+```
+The hook must match:
+```c
+DWORD SleepEx(DWORD dwMilliseconds, BOOL bAlertable);
+```
+
+[Crystal-Kit-Xenon](https://github.com/nickswink/Crystal-Kit-Xenon/blob/be2c95f13623460551d521388147f13aeeb46c98/loader/src/pico.c#L64) has been updated to hook the `SleepEx` WinAPI to perform sleep masking in a Xenon payload.
+```c
+DWORD WINAPI _SleepEx( DWORD dwMilliseconds, BOOL bAlertable )
+{
+    FUNCTION_CALL call = { 0 };
+    DWORD result;
+
+    call.ptr     = ( PVOID ) ( KERNEL32$SleepEx );
+    call.argc    = 2;
+    call.args[0] = spoof_arg( dwMilliseconds );
+    call.args[1] = spoof_arg( bAlertable );  /* pass through; do not force FALSE */
+
+    if ( dwMilliseconds >= 1000 )
+        mask_memory( &g_memory, TRUE );
+
+    result = (DWORD)spoof_call( &call );
+
+    if ( dwMilliseconds >= 1000 )
+        mask_memory( &g_memory, FALSE );
+
+    return result;
+}
+```
+
+## Limitations
+Prefer HTTPX egress if you need Xenon masked during rest.
+
+Currently, not all transport profiles are compatible with Xenon. Below is a breakdown of c2 profiles and their compatibility:
+
+| **Transport** | **Idle wait** | **Sleep mask compatible?** |
+| --- | --- | --- |
+| HTTPX | `SleepEx` | Yes |
+| WebSocket (Push) | `WaitForMultipleObjects` / `WaitForSingleObject` on inbound + wakeup events | No (reconnect wait only) |
+| SMB | `Sleep(500)` poll + pipe receive | No |
+| TCP | `Sleep(500)` poll + socket receive | No |
+
+## Async BOFs
+Long-running jobs (`usermon`, `keylogger`) keep running in their own thread during `SleepEx`. Their COFF `.text` lives in a separate memory allocation and is not masked with the Xenon DLL.
+
+For each async job a small PIC stub that contains a copy of BeaconAPIs is copied into `VirtualAlloc` (not heap-tracked/masked) and is bound to that job's COFF. This allows the Async Bof to use BeaconAPIs while the main image is masked, otherwise BAPIs would lead to memory in the masked `.text` Xenon image and crash.
+
+You can read more about this idea from Outflank [here](https://www.outflank.nl/blog/2025/07/16/async-bofs-wake-me-up-before-you-go-go/).
+
+
+
+
+
+
